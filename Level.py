@@ -56,23 +56,52 @@ class Tile:
     # torchPos is an array full of torch positions
     def updateLighting(self,torchPos):
         #find actual distance to torch
-        self.distance = []
+        self.lightDistance = []
+        self.darkDistance = []
         for pos in torchPos:
-            self.distance.append(math.sqrt((self.x - pos[0])**2 + (self.y - pos[1])**2))
-            #max is 300
+            if pos[2]:
+                self.lightDistance.append(math.sqrt((self.x - pos[0])**2 + (self.y - pos[1])**2))
+                #max is 300
+            else:
+                self.darkDistance.append(math.sqrt((self.x - pos[0])**2 + (self.y - pos[1])**2))
+                #max is 300
 
-        #find lowest distance
+        #find lowest distance to light source
         lowest = 1000
-        for distance in self.distance:
-            if distance < lowest:
-                lowest = distance
-        
+        for lightDistance in self.lightDistance:
+            if lightDistance < lowest:
+                lowest = lightDistance
 
         lowest = lowest/1.1 #denominator dictates strength of light source
         if lowest > 255:
             lowest = 255
 
-        self.darkness.set_alpha(lowest)
+        darkValue = lowest
+
+
+        #find lowest distance to dark source
+        lowest = 1000
+        for darkDistance in self.darkDistance:
+            if darkDistance < lowest:
+                lowest = darkDistance
+
+        lowest = lowest/1.5 #denominator dictates strength of dark source
+        if lowest > 255:
+            lowest = 255
+
+
+        darkValue += 255 - lowest
+
+        if darkValue < 0:
+            darkValue = 0
+        elif darkValue > 255:
+            darkValue = 255
+
+        self.darkness.set_alpha(darkValue)
+
+        if self.occupant != None:
+            if self.occupant.entityType == "player":
+                self.darkness.set_alpha(0)
 
     def update(self,window):
         #draw (no point in drawing if tile is pitch black)
@@ -212,7 +241,7 @@ class Level:
                     while self.tiles[ycoord][xcoord].occupant != None:
                         xcoord = random.randint(0,len(self.tiles[1])-1)
                         ycoord = random.randint(0,len(self.tiles)-1)
-                    self.tiles[ycoord][xcoord].occupant = Entity.Player(window,self,self.tiles[ycoord][xcoord],entity.equipment[0],entity.equipment[1],entity.equipment[2],entity.equipment[3],entity.equipment[4],entity.equipment[5],entity.name,"player",entity.mult,entity.sigEnchant,torch = True)
+                    self.tiles[ycoord][xcoord].occupant = Entity.Player(window,self,self.tiles[ycoord][xcoord],entity.equipment[0],entity.equipment[1],entity.equipment[2],entity.equipment[3],entity.equipment[4],entity.equipment[5],entity.name,"player",entity.mult,entity.sigEnchant,torch = 1)
                     
 
         #spawn enemies in random tiles
@@ -479,8 +508,10 @@ class Level:
     def updateLighting(self):
         torches = []
         for entity in self.entities:
-            if entity.torch:
-                torches.append([entity.x,entity.y])
+            if entity.torch == 1:
+                torches.append([entity.x,entity.y,True])
+            elif entity.torch == 2:
+                torches.append([entity.x,entity.y,False])
 
         for line in self.tiles:
             for tile in line:
@@ -611,9 +642,9 @@ class Level:
                 #generate walls while youre at it
                 #chance of wall depends on environment
                 if random.random() < wallChance and tile.occupant == None:
-                    wall_is_light = False
+                    wall_is_light = 0
                     if self.spawnTable[location] == "Crusader Fortress":
-                        wall_is_light = True
+                        wall_is_light = 1
                     tile.occupant = Entity.Wall(window,self,tiles[rowNum][tileNum],None,None,None,Armoury.bricks,None,None,"Wall","wall",1,spritePath = self.spritePath+"wall.png",torch=wall_is_light)               
                         
                 tileNum += 1

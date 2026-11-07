@@ -5,50 +5,64 @@ from HelperFunctions import allLore
 #all enemies now have a NEW FIELD which dictates if theyre a light source or not
 #added another new field for sprite paths
 
+"""
+Space 1 - Weapon 1
+Space 2 - Weapon 2
+Space 3 - Helmet
+Space 4 - Breastplate
+Space 5 - Leggings
+Space 6 - Boots
+Space 7 - Name
+Space 8 - Hostility
+Space 9 - Lightsource Designation
+Space 10 - Sprite    
+Space 11 (bosses only) - Title Card
+"""
+
 #Northern Tribes
-direWolf = [Armoury.iceClaw,Armoury.iceClaw,Armoury.beastFangs,None,None,None,"Direwolf","enemy",False,None]
-beserker = [Armoury.bloodyAxe,Armoury.bloodyAxe,Armoury.warMask,None,None,None,"Beserker","enemy",False,None]
-kralBreeder = [Armoury.iceWhistle,None,None,Armoury.iceHide,Armoury.fur,Armoury.frostHooves,"Hunter","enemy",False,None]
+direWolf = [Armoury.iceClaw,Armoury.iceClaw,Armoury.beastFangs,None,None,None,"Direwolf","enemy",0,None]
+beserker = [Armoury.bloodyAxe,Armoury.bloodyAxe,Armoury.warMask,None,None,None,"Beserker","enemy",0,None]
+kralBreeder = [Armoury.iceWhistle,None,None,Armoury.iceHide,Armoury.fur,Armoury.frostHooves,"Hunter","enemy",0,None]
 
 #Solar Knights
-swordsman = [Armoury.swordsmanStats,None,None,None,None,None,"Inquisitor","enemy",True,None]
-crossbowman = [Armoury.crossbowmanStats,None,None,None,None,None,"Assassin","enemy",True,None]
-solarPriest = [Armoury.solarPriestStats,None,None,None,None,None,"Solar Priest","enemy",True,None]
+swordsman = [Armoury.swordsmanStats,None,None,None,None,None,"Inquisitor","enemy",1,None]
+crossbowman = [Armoury.crossbowmanStats,None,None,None,None,None,"Assassin","enemy",1,None]
+solarPriest = [Armoury.solarPriestStats,None,None,None,None,None,"Solar Priest","enemy",1,None]
 
 #Children of the Dark
-darkwalker = [Armoury.darkwalkerStats,None,None,None,None,None,"Darkwalker","enemy",False,None]
-pit = [Armoury.pitStats,None,None,None,None,None,"Deep Frigid Hole","enemy",False,None]
-phalanxGrowth = [Armoury.phalanxGrowthStats,None,None,None,None,None,"Chitinous Sludge","enemy",False,None]
-ballistaGrowth = [Armoury.BallistaGrowthStats,None,None,None,None,None,"Spiked Sludge","enemy",False,None]
+darkwalker = [Armoury.darkwalkerStats,None,None,None,None,None,"Darkwalker","enemy",2,None]
+pit = [Armoury.pitStats,None,None,None,None,None,"Deep Frigid Hole","enemy",2,None]
+phalanxGrowth = [Armoury.phalanxGrowthStats,None,None,None,None,None,"Chitinous Sludge","enemy",0,None]
+ballistaGrowth = [Armoury.BallistaGrowthStats,None,None,None,None,None,"Spiked Sludge","enemy",0,None]
 
 #New North
-peasant = [Armoury.peasantStats,None,Armoury.peasantStats2,None,None,None,"Feral Peasant","enemy",True,"feralPeasant.png"]
-razorKnight = [Armoury.razorKnightStats,None,Armoury.razorKnightStats2,None,None,None,"Razor Knight","enemy",True,"razorKnight.png"]
-cultist = [Armoury.cultistStats,None,None,None,None,None,"Blood Star Cultist","enemy",True,None]
+peasant = [Armoury.peasantStats,None,Armoury.peasantStats2,None,None,None,"Feral Peasant","enemy",0,"feralPeasant.png"]
+razorKnight = [Armoury.razorKnightStats,None,Armoury.razorKnightStats2,None,None,None,"Razor Knight","enemy",1,"razorKnight.png"]
+cultist = [Armoury.cultistStats,None,None,None,None,None,"Blood Star Cultist","enemy",1,None]
 
 #bosses (has extra field for title card)
-mageKnight = [Armoury.KotFFStats,None,None,Armoury.sunAttune,None,None,"Solar Knight","enemy",True,None,allLore["mageKnight"]]
+mageKnight = [Armoury.KotFFStats,None,None,Armoury.sunAttune,None,None,"Solar Knight","enemy",1,None,allLore["mageKnight"]]
                                                                                                                  
-fireball = [Armoury.fireballStats,None,Armoury.fireballExplode,None,None,Armoury.spellBoots,"Fireball","enemy",True,None]                                                                                                                                                                                                                             
+fireball = [Armoury.fireballStats,None,Armoury.fireballExplode,None,None,Armoury.spellBoots,"Fireball","enemy",1,None]                                                                                                                                                                                                                             
 
-winter = [Armoury.silentNight,None,None,Armoury.frostPlate,Armoury.elfLeggings,Armoury.spellBoots,"The King of Winter","enemy",True,None,allLore["winter"]]
-winterguard = [Armoury.winterguard,None,None,None,None,None,"Winterguard","enemy",True,None]
-friendWinterguard = [Armoury.winterguard,None,None,None,None,None,"Winterguard","ally",True,None]
+winter = [Armoury.silentNight,None,None,Armoury.frostPlate,Armoury.elfLeggings,Armoury.spellBoots,"The King of Winter","enemy",1,None,allLore["winter"]]
+winterguard = [Armoury.winterguard,None,None,None,None,None,"Winterguard","enemy",1,None]
+friendWinterguard = [Armoury.winterguard,None,None,None,None,None,"Winterguard","ally",1,None]
 
-mass = [Armoury.longsword,None,None,Armoury.core,Armoury.endlessGrowths,None,"Ooglesh, the Primordial Ooze","enemy",False,None,allLore["mass"]]
+mass = [Armoury.longsword,None,None,Armoury.core,Armoury.endlessGrowths,None,"Ooglesh, the Primordial Ooze","enemy",2,None,allLore["mass"]]
 
-lethe = [Armoury.LetheStats,None,Armoury.LetheStats2,None,None,None,"Lethe, Lord of Dusk","enemy",False,None,allLore["lethe"]]
+lethe = [Armoury.LetheStats,None,Armoury.LetheStats2,None,None,None,"Lethe, Lord of Dusk","enemy",2,None,allLore["lethe"]]
 
-umbralDaemon = [Armoury.daemonStats,None,None,None,None,None,"Umbral Daemon","enemy",False,None]
+umbralDaemon = [Armoury.daemonStats,None,None,None,None,None,"Umbral Daemon","enemy",2,None]
 
-prideDaughter = [Armoury.corruptStats,Armoury.prideStats,None,None,None,None,"Daughter of Pride","enemy",False,None,allLore["DoC"]]
-slothDaughter = [None,Armoury.slothStats,None,None,None,None,"Daughter of Sloth","enemy",False,None]
-envyDaughter = [Armoury.corruptStats,Armoury.envyStats,None,None,None,None,"Daughter of Envy","enemy",False,None]
+prideDaughter = [Armoury.corruptStats,Armoury.prideStats,None,None,None,None,"Daughter of Pride","enemy",0,None,allLore["DoC"]]
+slothDaughter = [None,Armoury.slothStats,None,None,None,None,"Daughter of Sloth","enemy",0,None]
+envyDaughter = [Armoury.corruptStats,Armoury.envyStats,None,None,None,None,"Daughter of Envy","enemy",0,None]
 
-glassKnight = [Armoury.glassKnightStats,None,Armoury.glassKnightStats2,Armoury.glassKnightStats3,None,None,"Glass Knight","enemy",True,None,allLore["glass"]]
+glassKnight = [Armoury.glassKnightStats,None,Armoury.glassKnightStats2,Armoury.glassKnightStats3,None,None,"Glass Knight","enemy",0,None,allLore["glass"]]
 
 #super bosses (has extra field for title card)                                                                  
-raah = [Armoury.severingblade,None,Armoury.starScar,Armoury.raahAttire,Armoury.raahTrousers,Armoury.starWalker,"Sun-King Ra'ah","enemy",True,None,allLore["raah"]]
+raah = [Armoury.severingblade,None,Armoury.starScar,Armoury.raahAttire,Armoury.raahTrousers,Armoury.starWalker,"Sun-King Ra'ah","enemy",0,None,allLore["raah"]]
                                                                                                                                                      
 weapons = []
 helmets = []
@@ -74,7 +88,7 @@ def sort(equipment):
 for equipment in Armoury.lootTable:
     sort(equipment)
 
-usurper = [random.choice(weapons),random.choice(weapons),random.choice(helmets),random.choice(breastplates),random.choice(leggings),random.choice(boots),"False Usurper ","enemy",False,None,allLore["usurper"],None]
+usurper = [random.choice(weapons),random.choice(weapons),random.choice(helmets),random.choice(breastplates),random.choice(leggings),random.choice(boots),"False Usurper ","enemy",0,None,allLore["usurper"],None]
                                                                                                                                                                                    
                                                                                                                                                    
 
@@ -112,6 +126,6 @@ superBossTables = [mageSuperBoss,usurperSuperBoss]
 
 
 #debug
-#bossTables = [knightBoss,knightBoss,knightBoss]
+bossTables = [darkBoss,darkBoss,darkBoss]
 #spawnTables = [newNorth2]
 #superBossTables = [usurperSuperBoss]

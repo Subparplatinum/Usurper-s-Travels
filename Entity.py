@@ -10,7 +10,7 @@ import Tables
 import sys #to get rid of one STUPID ERROR
 
 class Entity:
-    def __init__(self,window,level,startTile,weapon1,weapon2,helmet,breastplate,leggings,boots,name,entityType,mult,sigEnchant = None,spritePath = None,torch = False):
+    def __init__(self,window,level,startTile,weapon1,weapon2,helmet,breastplate,leggings,boots,name,entityType,mult,sigEnchant = None,spritePath = None,torch = 0):
         #entity types include: player,ally,enemy,wall
         self.entityType = entityType
         self.x = startTile.x
@@ -90,7 +90,7 @@ class Entity:
         self.smolFont = pygame.font.SysFont(None,20)
         self.text = ""
 
-        #store whether entity is a light source or not
+        #store whether entity is 0: not a light source, 1: a light source or 2: a dark source
         self.torch = torch
         
         #colours (will be replaced with sprites)
@@ -951,7 +951,7 @@ class Entity:
                                         if enchantment.effectType[i] == "fireball":
                                             #summon fireball on same team
                                             allyStats = Tables.fireball
-                                            ally = NPC(self.window,self.level,tile,allyStats[0],allyStats[1],allyStats[2],allyStats[3],allyStats[4],allyStats[5],allyStats[6],summonType,self.mult,torch = True)
+                                            ally = NPC(self.window,self.level,tile,allyStats[0],allyStats[1],allyStats[2],allyStats[3],allyStats[4],allyStats[5],allyStats[6],summonType,self.mult,torch = 1)
                                             self.text = (self.name+" has summoned "+ally.name+" using "+enchantment.name+". ")
                                             tile.occupant = ally
 
@@ -968,12 +968,12 @@ class Entity:
                                             tile.occupant = ally
 
                                         elif enchantment.effectType[i] == "throne":
-                                            ally = NPC(self.window,self.level,tile,Armoury.longsword,None,None,Armoury.winterCore,None,None,"The Throne of Winter",summonType,self.mult,torch = True)
+                                            ally = NPC(self.window,self.level,tile,Armoury.longsword,None,None,Armoury.winterCore,None,None,"The Throne of Winter",summonType,self.mult,torch = 1)
                                             self.text = (self.name+" has summoned "+ally.name+" using "+enchantment.name+". ")
                                             tile.occupant = ally
 
                                         elif enchantment.effectType[i] == "raahTwo":
-                                            ally = NPC(self.window,self.level,tile,Armoury.severingblade,None,Armoury.starScar,Armoury.raahAttire2,Armoury.raahTrousers,Armoury.starWalker,"Starbane Ra'ah",summonType,self.mult,torch = True)
+                                            ally = NPC(self.window,self.level,tile,Armoury.severingblade,None,Armoury.starScar,Armoury.raahAttire2,Armoury.raahTrousers,Armoury.starWalker,"Starbane Ra'ah",summonType,self.mult,torch = 1)
                                             self.text = ("--Second Phase--. ")
                                             tile.occupant = ally
 
@@ -983,7 +983,7 @@ class Entity:
                                             #pygame.mixer.music.play(-1,0,1000)
 
                                         elif enchantment.effectType[i] == "crystalLump":
-                                            ally = NPC(self.window,self.level,tile,None,None,None,Armoury.crystalLumpPlayer,None,None,"Crystal Growth",summonType,self.mult,torch = True)
+                                            ally = NPC(self.window,self.level,tile,None,None,None,Armoury.crystalLumpPlayer,None,None,"Crystal Growth",summonType,self.mult,torch = 1)
                                             self.text = (self.name+" has created a "+ally.name+" using "+enchantment.name+". ")
                                             tile.occupant = ally
                                             

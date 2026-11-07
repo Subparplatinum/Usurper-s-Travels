@@ -384,7 +384,7 @@ def characterMenu(window,level,ycoord,xcoord):
                     sys.exit()
 
         elif menu == 3:
-            return Entity.Player(window,level,level.tiles[ycoord][xcoord],player[0],player[1],player[2],player[3],player[4],player[5],"The Usurper","player",1,player[6],torch = True)
+            return Entity.Player(window,level,level.tiles[ycoord][xcoord],player[0],player[1],player[2],player[3],player[4],player[5],"The Usurper","player",1,player[6],torch = 1)
 
 def companionMenu(window,level,ycoord,xcoord):
     font = pygame.font.SysFont(None,40)
@@ -441,16 +441,16 @@ def companionMenu(window,level,ycoord,xcoord):
                 #Crystal Golem
                 if 190 < mousePos[0] < 490 and 190 < mousePos[1] < 230:
                     startOfGame(window)
-                    return Entity.Player(window,level,level.tiles[ycoord][xcoord],Armoury.greatsword,None,Armoury.potHelm,Armoury.breastplate,Armoury.legplate,Armoury.metalBoots,"Skylar Crystalmouth","player",1,Spellbook.wildMagic,torch = True)
+                    return Entity.Player(window,level,level.tiles[ycoord][xcoord],Armoury.greatsword,None,Armoury.potHelm,Armoury.breastplate,Armoury.legplate,Armoury.metalBoots,"Skylar Crystalmouth","player",1,Spellbook.wildMagic,torch = 1)
                 #Valiant Golem
                 if 190 < mousePos[0] < 490 and 240 < mousePos[1] < 280:
                     startOfGame(window)
-                    return Entity.Player(window,level,level.tiles[ycoord][xcoord],Armoury.oatLance,None,None,Armoury.breastplate,Armoury.frenteguerra,Armoury.riderBoots,"Donkey Oaty","player",1,Spellbook.charge,torch = True)
+                    return Entity.Player(window,level,level.tiles[ycoord][xcoord],Armoury.oatLance,None,None,Armoury.breastplate,Armoury.frenteguerra,Armoury.riderBoots,"Donkey Oaty","player",1,Spellbook.charge,torch = 1)
 
                 #Burning Golem
                 if 190 < mousePos[0] < 490 and 290 < mousePos[1] < 330:
                     startOfGame(window)
-                    return Entity.Player(window,level,level.tiles[ycoord][xcoord],Armoury.stonePillar,None,None,Armoury.mageCloak,Armoury.mageRobe,Armoury.mageBoots,"Karl Drakkenesserin","player",1,Spellbook.wyvern,torch = True)
+                    return Entity.Player(window,level,level.tiles[ycoord][xcoord],Armoury.stonePillar,None,None,Armoury.mageCloak,Armoury.mageRobe,Armoury.mageBoots,"Karl Drakkenesserin","player",1,Spellbook.wyvern,torch = 1)
 
             elif event.type == pygame.QUIT: 
                 pygame.quit()
