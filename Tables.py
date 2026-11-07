@@ -126,6 +126,6 @@ superBossTables = [mageSuperBoss,usurperSuperBoss]
 
 
 #debug
-bossTables = [darkBoss,darkBoss,darkBoss]
+#bossTables = [darkBoss,darkBoss,darkBoss]
 #spawnTables = [newNorth2]
 #superBossTables = [usurperSuperBoss]
