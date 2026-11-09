@@ -61,6 +61,8 @@ envyDaughter = [Armoury.corruptStats,Armoury.envyStats,None,None,None,None,"Daug
 
 glassKnight = [Armoury.glassKnightStats,None,Armoury.glassKnightStats2,Armoury.glassKnightStats3,None,None,"Glass Knight","enemy",0,None,allLore["glass"]]
 
+warrenWarlord = [Armoury.warrenWarlordStats,None,None,None,None,None,"Warren Warlord","enemy",0,None,allLore["warren"]] # wwwip
+
 #super bosses (has extra field for title card)                                                                  
 raah = [Armoury.severingblade,None,Armoury.starScar,Armoury.raahAttire,Armoury.raahTrousers,Armoury.starWalker,"Sun-King Ra'ah","enemy",0,None,allLore["raah"]]
                                                                                                                                                      
@@ -111,6 +113,7 @@ darkBoss = [[mass,ballistaGrowth,ballistaGrowth,ballistaGrowth],"sprites/forest/
 darkBoss2 = [[lethe,umbralDaemon,umbralDaemon,umbralDaemon],"sprites/darkness/","music/Deluded Old Man.mp3","The Umbral Wood",5,Armoury.letheLootTable]
 lifeBoss = [[prideDaughter,slothDaughter,envyDaughter],"sprites/greattree/","music/Daughter of Corruption.mp3","Cursed Great-Tree",5,Armoury.daughterLootTable]
 knightBoss = [[glassKnight],"sprites/palmor/","music/Look Into My Mirror.mp3","Sinking City",5,Armoury.glassLootTable]
+warrenBoss = [[warrenWarlord],"sprites/hrocharad/","music/Warren Warlord.mp3","Festering Tunnels",5,Armoury.warrenLootTable] #L: I too am not touching the second to last field
 
 #superbosstables
 mageSuperBoss = [[raah],"sprites/throne/","music/Starslayer.mp3","Ra'ah's Inner Sanctum",6,None]

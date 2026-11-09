@@ -763,6 +763,13 @@ class Entity:
                             else:
                                 self.manageStatusEffects(magnitude,Spellbook.disease,target)
 
+                        elif enchantment.effectType[i] == "irradiation":
+                            #don't give status effects to walls, refund cost
+                            if target.entityType == "wall":
+                                origin.mana += enchantment.cost
+                            else:
+                                self.manageStatusEffects(magnitude,Spellbook.disease,target)
+
                         elif enchantment.effectType[i] == "bloodloss":
                             #don't give status effects to walls, refund cost
                             if target.entityType == "wall":

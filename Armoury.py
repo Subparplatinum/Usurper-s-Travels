@@ -213,6 +213,16 @@ mirrorShield = Weapon(0,50,20,0,0,Spellbook.mirror,"Mirror Shield",1,False,glass
 
 glassHorse = Equipment(3,0,0,0,0,Spellbook.push,"Glass Steed","leggings",glassLootTable)
 
+
+"""
+Warren Warlord
+"""
+#super().__init__(speedBonus,healthBonus,armourBonus,manaBonus,attackBonus,enchantment,name,"weapon",lootTable)
+warrenWarlordStats = Weapon(5,25,30,0,40,Spellbook.evasion,"",1,False,None)
+warrenWarlordStats = Equipment(0,0,0,0,0,Spellbook.evasion,"","helmet",None)
+warrenWarlordStats = Equipment(0,-50,50,50,5,Spellbook.malignPlating,"Malign Platemail","breastplate",warrenLootTable)
+### wwwip
+
 """
 Raah the Pretender/Raah the Starbane
 """
