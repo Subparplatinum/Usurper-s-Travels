@@ -122,7 +122,7 @@ usurperSuperBoss = [[usurper,razorKnight],"sprites/throne/","music/Usurper's Tra
 #all spawntables
 spawnTables = [solarKnights,solarKnights,darkness,darkness,newNorth,newNorth2]
 
-FullBossTables = [solarBoss,darkBoss,northBoss,darkBoss2,lifeBoss,knightBoss]
+FullBossTables = [solarBoss,darkBoss,northBoss,darkBoss2,lifeBoss,knightBoss,warrenBoss]
 bossTables = FullBossTables
 
 superBossTables = [mageSuperBoss,usurperSuperBoss]

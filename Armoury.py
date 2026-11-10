@@ -42,6 +42,8 @@ daughterLootTable = []
 
 glassLootTable = []
 
+warrenLootTable = []
+#wwwip
 
 """
 Wall
@@ -218,10 +220,11 @@ glassHorse = Equipment(3,0,0,0,0,Spellbook.push,"Glass Steed","leggings",glassLo
 Warren Warlord
 """
 #super().__init__(speedBonus,healthBonus,armourBonus,manaBonus,attackBonus,enchantment,name,"weapon",lootTable)
-warrenWarlordStats = Weapon(5,25,30,0,40,Spellbook.evasion,"",1,False,None)
+warrenWarlordStats = Weapon(5,25,30,0,40,None,"",1,False,None)
 warrenWarlordStats = Equipment(0,0,0,0,0,Spellbook.evasion,"","helmet",None)
-warrenWarlordStats = Equipment(0,-50,50,50,5,Spellbook.malignPlating,"Malign Platemail","breastplate",warrenLootTable)
+warrenWarlordStats = Equipment(0,0,0,0,0,Spellbook.malignPlating,"","breastplate",None)
 ### wwwip
+malignPlatemail = Equipment(0,-50,50,50,0,Spellbook.malignPlating,"Malign Platemail","breastplate",warrenLootTable)
 
 """
 Raah the Pretender/Raah the Starbane

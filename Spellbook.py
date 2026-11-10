@@ -173,9 +173,12 @@ push = Enchantment(["knockback"],[None],[1],"attack","target",0,"Preternatural F
 
 mirror = Enchantment(["knockback"],[None],[1],"endTurn","adjEnemies",0,"'Look Upon Thyself!'",["On end turn, adjacent enemies retreat {} tile/s."])
 
-irradiation = Enchantment(["hp","dmg","ap"],[None,None],[5,5,5],"endTurn","self",0,"Irradiation",["On end turn, reduce your HP by {}, your AT bonus by {}, and your AP bonus by {}.","Reduces by 1 stack per turn."])
-malignPlating = Enchantment(["irradiated"],[None],[2],"ability","adjAll",30,"Malign Plating",["Apply {} stack/s of Irradiation to all adjacent entities. Costs 30 MP per","adjacent entity."])
+irradiation = Enchantment(["hp","dmg","ap"],[None,None,None],[5,5,5],"endTurn","self",0,"Irradiation",["On end turn, reduce your HP by {}, your AT bonus by {}, and your AP bonus by {}.","Lasts until battle ends."])
+malignPlating = Enchantment(["irradiation"],[None],[2],"ability","adjAll",30,"Malign Plating",["Apply {} stack/s of Irradiation to all adjacent entities. Costs 30 MP per","adjacent entity."])
 # wwwip
+# why does it inflict disease?
+# why does warlord crash the game?
+# or, rename to "thousand-fold curses" or something and make it be filthblessing++
 
 #------------------------------------------------------------------------------------------------------------------------------------------
 
