@@ -85,7 +85,7 @@ class Tile:
             if darkDistance < lowest:
                 lowest = darkDistance
 
-        lowest = lowest/1.5 #denominator dictates strength of dark source
+        lowest = lowest/0.5 #denominator dictates strength of dark source
         if lowest > 255:
             lowest = 255
 
